@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistics Simple · 4ST601</title>
+<style>
+:root{
+  --bg:#F2F4F5; --card:#FFFFFF; --soft:#E7ECEE; --ink:#16212A; --mute:#566673; --line:#D6DEE2;
+  --acc:#2F5D73; --acc-ink:#FFFFFF; --acc-soft:#E0ECF2;
+  --teach:#9A5B00; --teach-soft:#FFF3DE; --trap:#B42318; --trap-soft:#FDECEA;
+  --ok:#1A7F4B; --ok-soft:#E3F5EB; --no:#B42318; --no-soft:#FDECEA; --ana:#0E6A8C; --ana-soft:#E2F1F8;
+  --font-d:"Fraunces", Georgia, serif; --font-b:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; --font-m:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#10161A; --card:#192228; --soft:#222D34; --ink:#E7EEF2; --mute:#A0B1BC; --line:#2E3C45;
+  --acc:#8CC4DC; --acc-ink:#0D161B; --acc-soft:#1A3240;
+  --teach:#F0B54D; --teach-soft:#33280F; --trap:#F28B82; --trap-soft:#3A1E1C;
+  --ok:#5FD39A; --ok-soft:#173326; --no:#F28B82; --no-soft:#3A1E1C; --ana:#67CBE0; --ana-soft:#13303A;
+  color-scheme:dark;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-b);overflow-wrap:anywhere}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
+header.wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:12px;padding-bottom:8px}
+h1,h2{font-family:var(--font-d);line-height:1.2;margin:0 0 8px}
+h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:24px}
+h1:focus{outline:none}
+p{margin:0 0 10px}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute);font-size:.9rem}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.9rem;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;min-width:0}
+.idea{border-left:5px solid var(--acc)}
+.teach{border-left:5px solid var(--teach);background:var(--teach-soft)}
+.trap{border-left:5px solid var(--trap);background:var(--trap-soft)}
+.ana{border-left:5px solid var(--ana);background:var(--ana-soft)}
+.tag{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.idea .tag{color:var(--acc)}.teach .tag{color:var(--teach)}.trap .tag{color:var(--trap)}.ana .tag{color:var(--ana)}
+.btn{display:block;width:100%;text-align:center;border:1.5px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--acc-ink);font:700 1rem/1.4 var(--font-b);padding:12px 14px;margin:10px 0 0;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--card);color:var(--acc)}
+.row{display:block;color:var(--ink);text-decoration:none}
+.row b{display:block}
+.done{color:var(--ok);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 14px}
+.steps a{min-width:0;text-align:center;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 2px;overflow-wrap:normal}
+.steps a[aria-current]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--no);background:var(--no-soft)}
+.good{border-left:5px solid var(--ok);background:var(--ok-soft)}
+.bad{border-left:5px solid var(--no);background:var(--no-soft)}
+.scroll{overflow-x:auto}
+@media (max-width:420px){header.wrap{gap:4px;flex-wrap:nowrap}.pill{padding:6px 9px;font-size:.82rem;white-space:nowrap}}
+.fx-f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:6px;min-width:0}
+.fx-n{font-size:.85rem;font-weight:700;color:var(--acc)}
+.fx-tex{overflow-x:auto;overflow-y:hidden;font-family:var(--font-m);font-size:.8rem;color:var(--mute);overflow-wrap:normal}
+.fx-tex.ok{font-family:inherit;font-size:1rem;color:var(--ink)}.fx-tex .katex-display{margin:.3em 0}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="pill" href="#/">⌂ Simple</a><a class="pill" href="#/choose">Which test?</a><a class="pill" href="./index.html">Switch to Pro</a></header>
+<main class="wrap" id="app"><p class="mute">Loading…</p></main>
+<script src="lib/formulas.js"></script>
+<script src="lib/focus.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "statsHub.simple", PASS = 0.8;
+  var SECTIONS = [["ideas", "Ideas"], ["use", "Formulas"], ["traps", "Traps"], ["quiz", "Quiz"]];
+  var data = null, app = document.getElementById("app");
+  var quiz = null, path = [];
+  var state = load();
+
+  function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
+  function load() {
+    var s = {};
+    try { s = obj(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) {}
+    return { v: 1, read: obj(s.read), best: obj(s.best), answers: obj(s.answers) };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* All JSON text is escaped. Only **bold** is turned back into markup. */
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  /* x_P and z_{1-a/2} in the data become real subscripts. For visible text only, never for ids. */
+  function math(t) { return esc(t).replace(/_(?:\{([^{}]*)\}|([A-Za-z0-9]+))/g, function (m, a, b) { return "<sub>" + (a || b) + "</sub>"; }); }
+  function md(t) { return math(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+
+  function lec(id) { return data.lectures.filter(function (l) { return l.id === id; })[0]; }
+  function best(l) { return +state.best[l.id] || 0; }
+  function passed(l) { return best(l) >= Math.ceil(l.quiz.length * PASS); }
+  function wrongIds(l) { return l.quiz.filter(function (q) { return state.answers[q.id] === false; }).map(function (q) { return q.id; }); }
+
+  /* Exactly one suggestion: first unfinished lecture (data order: Test 2, then Test 3), then missed questions. */
+  function nextStep() {
+    for (var i = 0; i < data.lectures.length; i++) {
+      var l = data.lectures[i], read = obj(state.read[l.id]);
+      if (passed(l)) continue;
+      for (var j = 0; j < 3; j++) if (!read[SECTIONS[j][0]]) return { href: "#/l/" + l.id + "/" + SECTIONS[j][0], label: SECTIONS[j][1] + ": " + l.title };
+      return { href: "#/l/" + l.id + "/quiz", label: "Quiz: " + l.title };
+    }
+    var weak = data.lectures.filter(function (l) { return wrongIds(l).length; })[0];
+    if (weak) return { href: "#/l/" + weak.id + "/missed", label: "Retry missed questions: " + weak.title };
+    return { href: "#/choose", label: "Practise choosing the test" };
+  }
+
+  function home() {
+    var n = nextStep();
+    var h = '<h1 tabindex="-1">Statistics, simple</h1><div class="card idea"><span class="tag">Do this next</span><a class="btn" href="' + n.href + '">' + esc(n.label) + " →</a></div>";
+    data.tests.forEach(function (t) {
+      var ls = data.lectures.filter(function (l) { return l.test === t.id; });
+      h += "<h2>" + esc(t.title) + '</h2><p class="mute">' + esc(t.note) + " " + ls.filter(passed).length + " of " + ls.length + " done.</p>";
+      ls.forEach(function (l) {
+        var status = passed(l) ? '<span class="done">✓ Done</span> · best ' + best(l) + "/" + l.quiz.length : (best(l) ? "Best " + best(l) + "/" + l.quiz.length : "Not done yet");
+        h += '<a class="card row" href="#/l/' + l.id + '"><b>' + esc(l.title) + '</b><span class="mute">' + status + "</span></a>";
+      });
+    });
+    return h + '<p class="mute">A lecture is done when you get 80 % in its quiz. Progress stays on this device.</p>';
+  }
+
+  function box(cls, tag, text) { return '<div class="card ' + cls + '"><span class="tag">' + tag + "</span>" + md(text) + "</div>"; }
+
+  function lecture(l, sec) {
+    var tab = sec === "missed" ? "quiz" : sec;
+    var h = '<h1 tabindex="-1">' + esc(l.title) + '</h1><nav class="steps" aria-label="Lecture sections">' + SECTIONS.map(function (s, i) {
+      return '<a href="#/l/' + l.id + "/" + s[0] + '"' + (s[0] === tab ? ' aria-current="page"' : "") + ">" + (i + 1) + ". " + s[1] + "</a>";
+    }).join("") + "</nav>";
+    if (tab === "quiz") return h + quizView(l);
+    if (sec === "ideas") h += l.ideas.map(function (x) { return box("idea", "Idea", x.text); }).join("") + l.analogy.map(function (x) { return box("ana", "Analogy", x.text); }).join("");
+    if (sec === "use") {
+      h += "<h2>When to use what</h2>" + l.when.map(function (r) { return '<div class="card"><b>' + math(r[0]) + "</b><br>" + md(r[1]) + "</div>"; }).join("");
+      h += '<h2>Formula sheet versions</h2><div class="scroll" id="fx" data-ids="' + esc(l.formulas.join(",")) + '"></div>';
+      h += '<p><a href="formulas/sheet-p' + (+l.sheet) + '.jpg" target="_blank" rel="noopener">Open the official sheet page ↗</a></p>';
+    }
+    if (sec === "traps") h += l.traps.map(function (x) { return box("trap", "Exam trap", x.text); }).join("") + l.teach.map(function (x) { return box("teach", "From the lecture or seminar", x.text); }).join("");
+    var i = SECTIONS.map(function (s) { return s[0]; }).indexOf(sec);
+    return h + '<button type="button" class="btn" data-act="read" data-sec="' + sec + '">Got it → ' + SECTIONS[i + 1][1] + "</button>";
+  }
+
+  function startQuiz(l, mode) {
+    var ids = mode === "missed" ? wrongIds(l) : [];
+    var list = ids.length ? l.quiz.filter(function (q) { return ids.indexOf(q.id) >= 0; }) : l.quiz.slice();
+    quiz = { lid: l.id, mode: ids.length ? "missed" : "all", list: list, i: 0, score: 0, picked: null };
+  }
+
+  function quizView(l) {
+    var n = quiz.list.length;
+    if (quiz.i >= n) {
+      var missed = wrongIds(l).length, nx = nextStep();
+      var same = nx.href === "#/l/" + l.id + "/quiz";
+      if (same) nx = { href: "#/l/" + l.id + "/traps", label: "reread the traps" };
+      /* a link to the hash we are already on would do nothing; the retry button covers that case */
+      if (nx.href === "#/l/" + l.id + "/missed") nx = { href: "#/", label: "back to home" };
+      return '<div class="card ' + (quiz.score === n ? "good" : "idea") + '" id="result" tabindex="-1"><b>You got ' + quiz.score + " of " + n + ".</b></div>" +
+        '<a class="btn" href="' + nx.href + '">Next: ' + esc(nx.label) + " →</a>" +
+        (missed ? '<button type="button" class="btn sec" data-act="missed">Retry ' + missed + " missed</button>" : "") +
+        '<button type="button" class="btn sec" data-act="again">Whole quiz again</button>';
+    }
+    var q = quiz.list[quiz.i], done = quiz.picked !== null;
+    var h = '<p class="mute">Question ' + (quiz.i + 1) + " of " + n + (quiz.mode === "missed" ? " (missed only)" : "") + ". Keys 1–" + q.options.length + ' work.</p><p id="qtext" tabindex="-1"><b>' + math(q.q) + "</b></p>";
+    h += q.options.map(function (o, k) {
+      var cls = !done ? "" : k === q.right ? " ok" : k === quiz.picked ? " no" : "";
+      var mark = !done ? (k + 1) + ". " : k === q.right ? "✓ " : k === quiz.picked ? "✗ " : "";
+      return '<button type="button" class="opt' + cls + '" data-act="pick" data-k="' + k + '"' + (done ? " disabled" : "") + ">" + mark + math(o) + "</button>";
+    }).join("");
+    h += '<div role="status" aria-live="polite">';
+    if (done) h += '<div class="card ' + (quiz.picked === q.right ? "good" : "bad") + '"><b>' + (quiz.picked === q.right ? "✓ Correct" : "✗ Not quite") + "</b><br>" + math(q.why) + "</div>";
+    h += "</div>";
+    if (done) h += '<button type="button" class="btn" data-act="next" id="nextq">' + (quiz.i + 1 < n ? "Next question →" : "See result →") + "</button>";
+    return h;
+  }
+
+  function chooser() {
+    var node = data.chooser, result = null, crumbs = [];
+    path.forEach(function (k) {
+      var o = node && node.options[k];
+      if (!o) return;
+      crumbs.push(o.label);
+      if (o.result) { result = o.result; node = null; } else node = o.node;
+    });
+    var h = '<h1 tabindex="-1">Which test or method?</h1>';
+    if (crumbs.length) h += '<p class="mute">' + crumbs.map(math).join(" → ") + "</p>";
+    if (result) {
+      var l = lec(result.lecture);
+      h += '<div class="card good" role="status"><span class="tag">Use</span><b>' + math(result.answer) + "</b><br>" + math(result.detail) + '<br><span class="mute">' + (l.test === "test2" ? "Test 2 topic" : "Test 3 topic (not in Test 2)") + "</span></div>";
+      h += '<a class="btn" href="#/l/' + l.id + '/use">Open: ' + esc(l.title) + "</a>";
+    } else {
+      h += "<p><b>" + math(node.q) + "</b></p>" + node.options.map(function (o, k) {
+        var r = o.result, tag = r && lec(r.lecture).test === "test3" ? ' <span class="mute">(Test 3)</span>' : "";
+        return '<button type="button" class="opt" data-act="choose" data-k="' + k + '">' + math(o.label) + tag + "</button>";
+      }).join("");
+    }
+    if (path.length) h += '<button type="button" class="btn sec" data-act="back">← Back</button><button type="button" class="btn sec" data-act="restart">Start over</button>';
+    return h;
+  }
+
+  function parse() {
+    var p = String(location.hash || "").replace(/^#\/?/, "").split("/");
+    if (p[0] === "choose") return { page: "choose" };
+    var l = p[0] === "l" && lec(p[1]);
+    if (!l) return { page: "home" };
+    var sec = ["ideas", "use", "traps", "quiz", "missed"].indexOf(p[2]) >= 0 ? p[2] : "ideas";
+    return { page: "lecture", l: l, sec: sec };
+  }
+
+  function draw(focus) {
+    var r = parse();
+    app.innerHTML = r.page === "home" ? home() : r.page === "choose" ? chooser() : lecture(r.l, r.sec);
+    var fx = document.getElementById("fx");
+    if (fx && window.GEOFormulas) window.GEOFormulas.renderIds(fx, fx.getAttribute("data-ids").split(","));
+    var el = focus && (document.getElementById(focus) || app.querySelector("h1"));
+    if (el) el.focus({ preventScroll: focus !== "nextq" && focus !== "result" });
+  }
+
+  function route(first) {
+    var r = parse();
+    quiz = null; path = [];
+    if (r.page === "lecture" && (r.sec === "quiz" || r.sec === "missed")) startQuiz(r.l, r.sec === "missed" ? "missed" : "all");
+    draw(first === true ? null : "h1");
+    if (first !== true) window.scrollTo(0, 0);
+  }
+
+  function answer(k) {
+    if (!quiz || quiz.picked !== null || quiz.i >= quiz.list.length) return;
+    var q = quiz.list[quiz.i];
+    if (!(k >= 0 && k < q.options.length)) return;
+    quiz.picked = k;
+    var right = k === q.right;
+    if (right) quiz.score++;
+    state.answers[q.id] = right;
+    /* best score counts full runs only, not "missed" runs */
+    if (quiz.mode === "all" && quiz.i === quiz.list.length - 1) state.best[quiz.lid] = Math.max(+state.best[quiz.lid] || 0, quiz.score);
+    save();
+    draw("nextq");
+  }
+
+  function act(name, el) {
+    var r = parse(), k = el ? +el.getAttribute("data-k") : 0;
+    if (name === "pick") answer(k);
+    else if (name === "next") { quiz.i++; quiz.picked = null; draw(quiz.i < quiz.list.length ? "qtext" : "result"); }
+    else if (name === "again" || name === "missed") { startQuiz(r.l, name === "again" ? "all" : "missed"); draw("qtext"); }
+    else if (name === "read") {
+      var sec = el.getAttribute("data-sec");
+      state.read[r.l.id] = obj(state.read[r.l.id]);
+      state.read[r.l.id][sec] = true;
+      save();
+      location.hash = "#/l/" + r.l.id + "/" + (sec === "ideas" ? "use" : sec === "use" ? "traps" : "quiz");
+    }
+    else if (name === "choose") { path.push(k); draw("h1"); }
+    else if (name === "back") { path.pop(); draw("h1"); }
+    else if (name === "restart") { path = []; draw("h1"); }
+  }
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (el) act(el.getAttribute("data-act"), el);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (/^[1-9]$/.test(e.key)) answer(+e.key - 1);
+  });
+
+  fetch("courses/stats/simple.json", { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (j) {
+    data = j;
+    window.addEventListener("hashchange", route);
+    window.SimpleHub = { route: route, answer: answer, act: act, state: state };
+    route(true);
+  }).catch(function () {
+    app.innerHTML = '<div class="card trap">Could not load the content. Open this page through a web server (not as a file) or check your connection. <a href="./index.html">Go to Pro</a></div>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1420 @@
+{
+ "title": "Statistics 4ST601 · Simple",
+ "tests": [
+  {
+   "id": "test2",
+   "title": "Test 2 · 18 Dec",
+   "note": "Seminars 7–11."
+  },
+  {
+   "id": "test3",
+   "title": "Test 3 · Final Exam",
+   "note": "Also covers everything in Test 2. Test 1 topics (Seminars 1–6) and Index numbers (Seminar 13) are not in Simple."
+  }
+ ],
+ "lectures": [
+  {
+   "id": "t6",
+   "test": "test2",
+   "title": "Moving averages and seasonality",
+   "sheet": 4,
+   "ideas": [
+    {
+     "text": "A **moving average** replaces each value by the mean of a short window around it. The smoothed series is the **trend** tr_t.",
+     "src": "t6:six[0]"
+    },
+    {
+     "text": "Data with seasons: choose **m = length of seasonality** (4 quarters, 7 days, 12 months). Without seasonality the choice of m is subjective.",
+     "src": "t6:steps"
+    },
+    {
+     "text": "**Even m** needs a **centred** moving average. Odd m = 2p + 1 loses p values at each end.",
+     "src": "t6:six[2]"
+    },
+    {
+     "text": "**Additive** model y = tr + s + e: **seasonal differences**, same units as the series, add up to **0**.",
+     "src": "t6:steps"
+    },
+    {
+     "text": "**Multiplicative** model y = tr · s · e: **seasonal indices**, no units, add up to **s**.",
+     "src": "t6:steps"
+    },
+    {
+     "text": "**Simple approach**: trend first, then seasons. **Regression approach**: both at the same time, with dummy variables.",
+     "src": "t6:steps"
+    }
+   ],
+   "when": [
+    [
+     "Quarterly data",
+     "Centred moving average, m = 4"
+    ],
+    [
+     "Daily data, weekly pattern",
+     "Simple moving average, m = 7"
+    ],
+    [
+     "Monthly data",
+     "Centred moving average, m = 12"
+    ],
+    [
+     "Seasonal swings stable in time",
+     "Additive: y − tr, seasonal differences"
+    ],
+    [
+     "Seasonal swings not stable in time",
+     "Multiplicative: y / tr, seasonal indices"
+    ],
+    [
+     "Quarterly data, linear trend, one regression",
+     "ā = (a1 + a2 + a3)/4, b0 = b0* + ā, sd_j = a_j − ā, sd4 = −ā"
+    ]
+   ],
+   "formulas": [
+    "t-ma-odd",
+    "t-ma-even",
+    "t-se-sd",
+    "t-se-si",
+    "t-reg-abar",
+    "t-reg-sdj",
+    "t-reg-pred"
+   ],
+   "traps": [
+    {
+     "text": "Moving averages **cannot predict** the future: the ends of the series are missing. They are also sensitive to outliers.",
+     "src": "t6:steps:trap"
+    },
+    {
+     "text": "In the regression approach b0* is **not** the trend intercept. Add ā first: b0 = b0* + ā.",
+     "src": "t6:steps:trap"
+    }
+   ],
+   "teach": [
+    {
+     "text": "If the series has a seasonal component, choose m equal to the length of seasonality s.",
+     "src": "t6:steps:teach"
+    }
+   ],
+   "analogy": [
+    {
+     "text": "A seasonal difference says “December sells 500 more than usual”. A seasonal index says “December sells 1.2 times the usual”.",
+     "src": "t6:steps:ana"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "t6-m-monthly",
+     "q": "Monthly data with a seasonal pattern. Which length m of moving average should you choose?",
+     "options": [
+      "3",
+      "4",
+      "12",
+      "7"
+     ],
+     "right": 2,
+     "why": "With a seasonal component, m equals the length of seasonality: 12 months."
+    },
+    {
+     "id": "t6-ma-lost",
+     "q": "A simple moving average of length m = 7 is used. How many time points at each end have no moving average?",
+     "options": [
+      "3",
+      "7",
+      "1",
+      "None"
+     ],
+     "right": 0,
+     "why": "m = 2p + 1 = 7 gives p = 3, so the first 3 and the last 3 points are lost."
+    },
+    {
+     "id": "t6-centred",
+     "q": "When do you need a centred moving average?",
+     "options": [
+      "When m is odd",
+      "When the data have no trend",
+      "Only for daily data",
+      "When m is even (for example 4 or 12)"
+     ],
+     "right": 3,
+     "why": "With even m the window has no middle point, so two neighbouring averages are averaged to centre the result on t."
+    },
+    {
+     "id": "t6-predict",
+     "q": "Can moving averages be used to predict future values of the time series?",
+     "options": [
+      "Yes, always",
+      "No, the values at the ends of the series are missing",
+      "Yes, but only for quarterly data",
+      "Only when m = 3"
+     ],
+     "right": 1,
+     "why": "The lecture lists this as a disadvantage: moving averages cannot predict the future development of a series."
+    },
+    {
+     "id": "t6-si-meaning",
+     "q": "A seasonal index for Q1 is 0.693. What does it mean?",
+     "options": [
+      "Q1 values are 0.693 units below the trend",
+      "Q1 values are on average about 30.7 % below the trend",
+      "Q1 values are 69.3 % above the trend",
+      "Q1 has 0.693 more observations"
+     ],
+     "right": 1,
+     "why": "Seasonal indices are relative: 0.693 means 69.3 % of the trend value, i.e. about 30.7 % below it."
+    },
+    {
+     "id": "t6-sum-si",
+     "q": "What do the seasonal indices of all seasons add up to?",
+     "options": [
+      "0",
+      "1",
+      "100",
+      "s, the length of seasonality"
+     ],
+     "right": 3,
+     "why": "Seasonal indices are adjusted so that their sum equals s (e.g. 4 for quarters)."
+    },
+    {
+     "id": "t6-b0",
+     "q": "In the regression approach, what is the intercept of the linear trend?",
+     "options": [
+      "b0 = b0* + ā",
+      "b0 = b0*",
+      "b0 = b0* − ā",
+      "b0 = ā"
+     ],
+     "right": 0,
+     "why": "The constant from Excel, b0*, must be corrected by the mean of the dummy coefficients: b0 = b0* + ā."
+    },
+    {
+     "id": "t6-sd4",
+     "q": "In the regression approach (quarterly data), how is sd4 calculated?",
+     "options": [
+      "sd4 = a4",
+      "sd4 = ā",
+      "sd4 = −ā",
+      "sd4 = 0"
+     ],
+     "right": 2,
+     "why": "The 4th quarter has no dummy (a4 = 0), so sd4 = 0 − ā = −ā."
+    },
+    {
+     "id": "t6-first-ma",
+     "q": "Weekly cycle of daily data: 6, 7, 8, 9, 8, 2, 1 (Mon–Sun). What is the first moving average and where does it belong?",
+     "options": [
+      "5.857, on Monday (t = 1)",
+      "8, on Sunday (t = 7)",
+      "6, on Wednesday (t = 3)",
+      "5.857, on Thursday (t = 4)"
+     ],
+     "right": 3,
+     "why": "m = 7, p = 3: (6+7+8+9+8+2+1)/7 = 41/7 = 5.857, centred on t = 4."
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "test": "test2",
+   "title": "Probability and random variables",
+   "sheet": 5,
+   "ideas": [
+    {
+     "text": "**Probability** is between 0 (impossible event) and 1 (certain event).",
+     "src": "t7:six[0]"
+    },
+    {
+     "text": "**Classical**: m / n, only if all outcomes are equally likely. **Statistical**: relative frequency f / n from repeated trials.",
+     "src": "t7:six[1]"
+    },
+    {
+     "text": "**Independent**: P(A|B) = P(A). **Disjoint**: A ∩ B = Ø. **Complementary**: disjoint and together cover everything.",
+     "src": "t7:steps"
+    },
+    {
+     "text": "**Discrete** variable: probability function P(x), sums to 1. **Continuous**: density f(x), integrates to 1.",
+     "src": "t7:six[3]"
+    },
+    {
+     "text": "**F(x) = P(X ≤ x)** works for both. An interval: P(x1 < X ≤ x2) = F(x2) − F(x1).",
+     "src": "t7:six[4]"
+    },
+    {
+     "text": "**E(X)** is the centre. **Var(X) = E(X²) − [E(X)]²** and its square root S.D.(X) measure spread.",
+     "src": "t7:six[5]"
+    }
+   ],
+   "when": [
+    [
+     "Union, disjoint events",
+     "P(A ∪ B) = P(A) + P(B)"
+    ],
+    [
+     "Union, any other events",
+     "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
+    ],
+    [
+     "Both happen, independent",
+     "P(A ∩ B) = P(A) · P(B)"
+    ],
+    [
+     "Both happen, dependent",
+     "P(A ∩ B) = P(A) · P(B|A)"
+    ],
+    [
+     "“Not A”",
+     "P(A') = 1 − P(A)"
+    ],
+    [
+     "Discrete expected value",
+     "E(X) = Σ x · P(x)"
+    ],
+    [
+     "Continuous expected value",
+     "E(X) = ∫ x · f(x) dx"
+    ]
+   ],
+   "formulas": [
+    "p-union",
+    "p-dep",
+    "p-indep",
+    "rv-int",
+    "rv-ex",
+    "rv-var",
+    "rv-cex",
+    "rv-cvar"
+   ],
+   "traps": [
+    {
+     "text": "All complementary events are disjoint, but disjoint events need **not** be complementary.",
+     "src": "t7:steps:trap"
+    },
+    {
+     "text": "Continuous variable: P(X = x) = **0**, so P(X < x) = P(X ≤ x).",
+     "src": "t7:steps"
+    }
+   ],
+   "teach": [],
+   "analogy": [],
+   "quiz": [
+    {
+     "id": "t7-disjoint-vs-comp",
+     "q": "Two events A and A' are complementary when:",
+     "options": [
+      "A ∩ A' ≠ Ø and P(A) + P(A') = 1",
+      "A ∩ A' = Ø and A ∪ A' = E, so P(A) + P(A') = 1",
+      "P(A|A') = P(A) and P(A ∪ A') = 0",
+      "A ∪ A' = Ø and P(A) = P(A')"
+     ],
+     "right": 1,
+     "why": "Complementary events are disjoint (A ∩ A' = Ø) and together include all outcomes of the experiment (A ∪ A' = E), giving P(A) = 1 - P(A')."
+    },
+    {
+     "id": "t7-independence",
+     "q": "Two events A and B are independent if and only if:",
+     "options": [
+      "A ∩ B = Ø",
+      "P(A ∪ B) = P(A) + P(B)",
+      "P(A|B) = P(A) (or equivalently P(B|A) = P(B))",
+      "P(A) + P(B) = 1"
+     ],
+     "right": 2,
+     "why": "Independence means the occurrence of one event does not influence the probability of the other: P(A|B) = P(A) and P(B|A) = P(B)."
+    },
+    {
+     "id": "t7-die-cond",
+     "q": "Rolling a fair six-sided die once, A = {2, 4, 6} (even) and B = {4, 5, 6} (> 3). What is P(A|B) and are A and B independent?",
+     "options": [
+      "P(A|B) = 2/3 ≈ 0.67 ≠ P(A) = 0.5, so A and B are dependent",
+      "P(A|B) = 1/2 = 0.5 = P(A), so A and B are independent",
+      "P(A|B) = 1/3 ≈ 0.33 ≠ P(A), so A and B are dependent",
+      "P(A|B) = 2/6 = 0.33, so A and B are disjoint"
+     ],
+     "right": 0,
+     "why": "Given B = {4, 5, 6} (3 outcomes), two outcomes are even (4 and 6), so P(A|B) = 2/3 ≈ 0.67 ≠ 0.5 = P(A). Therefore A and B are dependent."
+    },
+    {
+     "id": "t7-bank-alarms",
+     "q": "A bank has two independent alarm systems with detection probabilities P(A) = 0.9 and P(B) = 0.8. What is the probability that at least one detects a burglary?",
+     "options": [
+      "0.72 (72%)",
+      "1.70 (170%)",
+      "0.85 (85%)",
+      "0.98 (98%)"
+     ],
+     "right": 3,
+     "why": "Because A and B are independent, P(A ∩ B) = P(A)·P(B) = 0.9·0.8 = 0.72. Thus P(A ∪ B) = 0.9 + 0.8 - 0.72 = 0.98 (98%)."
+    },
+    {
+     "id": "t7-classical-def",
+     "q": "When can we use the classical definition of probability P(A) = m / n?",
+     "options": [
+      "Only after repeating the experiment at least 600 times",
+      "When all n possible outcomes of the experiment are equally likely",
+      "Whenever the outcomes are continuous real numbers",
+      "Only when the events are mutually exclusive"
+     ],
+     "right": 1,
+     "why": "The classical definition P(A) = m / n assumes before the random experiment that all n possible outcomes are equally likely."
+    },
+    {
+     "id": "t7-cdf-def",
+     "q": "How is the cumulative distribution function F(x) defined for both discrete and continuous random variables?",
+     "options": [
+      "F(x) = P(X = x) for x ∈ (-∞, +∞)",
+      "F(x) = P(X ≤ x) for x ∈ (-∞, +∞)",
+      "F(x) = P(X > x) for x ∈ (-∞, +∞)",
+      "F(x) = dP(x)/dx for x ∈ (-∞, +∞)"
+     ],
+     "right": 1,
+     "why": "For both discrete and continuous random variables, F(x) = P(X ≤ x), with 0 ≤ F(x) ≤ 1, F(-∞) = 0, and F(+∞) = 1."
+    },
+    {
+     "id": "t7-cont-point-zero",
+     "q": "For a continuous random variable X, what is P(X = x) at any single point x?",
+     "options": [
+      "Equal to the density f(x)",
+      "Equal to the cumulative probability F(x)",
+      "Always 1/n",
+      "Always 0, so P(X < x) = P(X ≤ x)"
+     ],
+     "right": 3,
+     "why": "For any continuous RV, P(X = x) = 0 for all x ∈ (-∞, +∞), which is why P(X < x) = P(X ≤ x)."
+    },
+    {
+     "id": "t7-siblings-prob",
+     "q": "For the siblings distribution P(0)=0.40, P(1)=0.35, P(2)=0.15, P(3)=0.07, P(4)=0.03, what is P(1 < X < 4)?",
+     "options": [
+      "0.22",
+      "0.57",
+      "0.25",
+      "0.90"
+     ],
+     "right": 0,
+     "why": "The values strictly between 1 and 4 are x = 2 and x = 3, so P(1 < X < 4) = P(2) + P(3) = 0.15 + 0.07 = 0.22."
+    },
+    {
+     "id": "t7-siblings-moments",
+     "q": "For the siblings distribution (x = 0..4 with P = 0.4, 0.35, 0.15, 0.07, 0.03), what are E(X) and Var(X)?",
+     "options": [
+      "E(X) = 2.00 and Var(X) = 1.0996",
+      "E(X) = 0.98 and Var(X) = 2.06",
+      "E(X) = 0.98 and Var(X) = 1.0996",
+      "E(X) = 1.0996 and Var(X) = 0.98"
+     ],
+     "right": 2,
+     "why": "E(X) = 0(0.4)+1(0.35)+2(0.15)+3(0.07)+4(0.03) = 0.98. Var(X) = (0 + 0.35 + 0.60 + 0.63 + 0.48) - 0.98² = 2.06 - 0.9604 = 1.0996."
+    },
+    {
+     "id": "t7-cont-quantile",
+     "q": "For the continuous RV with F(x) = x² on (0, 1), what is the lower quartile x₀.₂₅?",
+     "options": [
+      "0.25",
+      "0.0625",
+      "0.75",
+      "0.5"
+     ],
+     "right": 3,
+     "why": "From F(x₀.₂₅) = x² = 0.25 (on 0 < x < 1), taking the positive square root gives x₀.₂₅ = √0.25 = 0.5."
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "test": "test2",
+   "title": "Probability distributions",
+   "sheet": 6,
+   "ideas": [
+    {
+     "text": "Sampling **with** replacement gives independent trials. **Without** replacement gives dependent trials.",
+     "src": "t8:six[0]"
+    },
+    {
+     "text": "**Binomial** Bi(n, π): successes in n independent trials. E = nπ, Var = nπ(1 − π).",
+     "src": "t8:six[1]"
+    },
+    {
+     "text": "**Hypergeometric** Hy(N, M, n): successes when sampling without replacement from N items with M successes.",
+     "src": "t8:steps"
+    },
+    {
+     "text": "**Poisson** Po(λ): number of occurrences in an interval of time or space. E = Var = λ. Scale λ to your interval.",
+     "src": "t8:steps"
+    },
+    {
+     "text": "**Normal** N(μ, σ²): standardise with **Z = (X − μ) / σ**, then use the tables. Quantile x_P = μ + σ · z_P.",
+     "src": "t8:six[4]"
+    },
+    {
+     "text": "Used later in estimates and tests: **χ²**, **t** and **F** distributions. For df > 30, t quantiles are close to z.",
+     "src": "t8:steps"
+    }
+   ],
+   "when": [
+    [
+     "n independent trials, two outcomes",
+     "Binomial Bi(n, π)"
+    ],
+    [
+     "Without replacement, finite population",
+     "Hypergeometric Hy(N, M, n)"
+    ],
+    [
+     "Occurrences per interval",
+     "Poisson Po(λ)"
+    ],
+    [
+     "Hy with n < 0.05·N",
+     "Approximate by Bi(n, M/N)"
+    ],
+    [
+     "Bi with π ≤ 0.1 and n > 30",
+     "Approximate by Po(λ = nπ)"
+    ],
+    [
+     "Normal variable",
+     "Z = (X − μ)/σ, F(−z) = 1 − F(z), z_{1−P} = −z_P"
+    ]
+   ],
+   "formulas": [
+    "d-bi",
+    "d-hy",
+    "d-po",
+    "d-z",
+    "d-n-q"
+   ],
+   "traps": [
+    {
+     "text": "Divide by the **standard deviation σ**, not the variance σ². N(10, 25) means σ = 5.",
+     "src": "t8:steps:trap"
+    },
+    {
+     "text": "With replacement → Binomial. Without replacement → Hypergeometric. Read this first.",
+     "src": "t8:steps"
+    }
+   ],
+   "teach": [
+    {
+     "text": "If n < 0.05·N, Hy(N, M, n) can be approximated by Bi(n, π = M/N).",
+     "src": "t8:steps:teach"
+    }
+   ],
+   "analogy": [],
+   "quiz": [
+    {
+     "id": "t8-cards-with-repl",
+     "q": "Three cards are drawn WITH replacement from a 32-card deck (4 aces). What is the distribution of X (number of aces) and P(X = 1)?",
+     "options": [
+      "X ~ Hy(32, 4, 3) and P(X = 1) ≈ 0.305 (30.5%)",
+      "X ~ Bi(3, 1/8) and P(X = 1) = C(3,1)·(1/8)¹·(7/8)² ≈ 0.287 (28.7%)",
+      "X ~ Po(3/8) and P(X = 1) ≈ 0.258",
+      "X ~ Bi(32, 4) and P(X = 1) ≈ 0.125"
+     ],
+     "right": 1,
+     "why": "With replacement, trials are independent with n = 3 and π = 4/32 = 1/8, so X ~ Bi(3, 1/8) and P(1) = 3·(1/8)·(49/64) ≈ 0.287."
+    },
+    {
+     "id": "t8-cards-without-repl",
+     "q": "Three cards are drawn WITHOUT replacement from a 32-card deck (4 aces). Which distribution applies and what is P(X = 1)?",
+     "options": [
+      "X ~ Bi(3, 1/8) and P(X = 1) ≈ 0.287 (28.7%)",
+      "X ~ Po(4) and P(X = 1) ≈ 0.073",
+      "X ~ Hy(32, 4, 3) and P(X = 1) = C(4,1)·C(28,2) / C(32,3) ≈ 0.305 (30.5%)",
+      "X ~ Hy(32, 3, 4) and P(X = 1) ≈ 0.125"
+     ],
+     "right": 2,
+     "why": "Sampling without replacement uses the Hypergeometric distribution Hy(N=32, M=4, n=3), giving C(4,1)·C(28,2)/C(32,3) ≈ 0.305."
+    },
+    {
+     "id": "t8-binomial-params",
+     "q": "For a Binomial random variable X ~ Bi(n, π), what are its expected value E(X) and variance Var(X)?",
+     "options": [
+      "E(X) = n·π and Var(X) = n·π·(1 - π)",
+      "E(X) = π and Var(X) = π·(1 - π)",
+      "E(X) = n·π and Var(X) = n·π",
+      "E(X) = n/π and Var(X) = n·(1 - π)"
+     ],
+     "right": 0,
+     "why": "For X ~ Bi(n, π), E(X) = nπ and Var(X) = nπ(1 - π). When π = 0.5, the distribution is symmetric."
+    },
+    {
+     "id": "t8-bus-poisson",
+     "q": "Buses arrive at a stop at an average rate of 15 per hour. What is the probability that NO bus arrives within a 4-minute interval?",
+     "options": [
+      "λ = 15, so P(X = 0) = e⁻¹⁵ ≈ 0",
+      "λ = 4, so P(X = 0) = e⁻⁴ ≈ 0.018",
+      "λ = 0.25, so P(X = 0) = 0.25",
+      "λ = 1, so P(X = 0) = e⁻¹ ≈ 0.368 (36.8%)"
+     ],
+     "right": 3,
+     "why": "15 buses per 60 minutes equals λ = 15·(4/60) = 1 bus per 4 minutes. Thus X ~ Po(1) and P(0) = e⁻¹·1⁰/0! = e⁻¹ ≈ 0.368."
+    },
+    {
+     "id": "t8-bi-to-po",
+     "q": "Under what conditions can a Binomial distribution Bi(n, π) be approximated by a Poisson distribution Po(λ = n·π)?",
+     "options": [
+      "When n < 0.05·N",
+      "When π ≤ 0.1 and n > 30",
+      "When π = 0.5 and n > 10",
+      "When df > 30"
+     ],
+     "right": 1,
+     "why": "When π ≤ 0.1 and n > 30, Bi(n, π) can be approximated by Po(λ) with λ = n·π (e.g., Bi(40, 0.05) ≈ Po(2))."
+    },
+    {
+     "id": "t8-hy-to-bi",
+     "q": "When can the Hypergeometric distribution Hy(N, M, n) be approximated by the Binomial distribution Bi(n, π = M/N)?",
+     "options": [
+      "When n > 30 and π ≤ 0.1",
+      "When n < 0.05·N",
+      "When N < 30",
+      "Whenever M = N/2"
+     ],
+     "right": 1,
+     "why": "If n < 0.05·N (sample is less than 5% of the population), Hy(N, M, n) is well approximated by Bi(n, M/N)."
+    },
+    {
+     "id": "t8-standardization",
+     "q": "How do you standardize a normal random variable X ~ N(μ, σ²) into Z ~ N(0, 1)?",
+     "options": [
+      "Z = (X - μ) / σ²",
+      "Z = (X + μ) / σ",
+      "Z = μ + σ·X",
+      "Z = (X - μ) / σ"
+     ],
+     "right": 3,
+     "why": "Standardization transforms X ~ N(μ, σ²) via Z = (X - μ) / σ into Z ~ N(0, 1) with E(Z) = 0 and Var(Z) = 1."
+    },
+    {
+     "id": "t8-normal-ex5",
+     "q": "If X ~ N(μ = 10, σ² = 25), what is the 97.5% quantile x_{0.975} (given z_{0.975} = 1.96)?",
+     "options": [
+      "10 + 5 · 1.96 = 19.8",
+      "10 + 25 · 1.96 = 59.0",
+      "10 - 5 · 1.96 = 0.2",
+      "1.96"
+     ],
+     "right": 0,
+     "why": "Since σ² = 25, σ = 5. Using x_P = μ + σ·z_P gives x_{0.975} = 10 + 5·(1.96) = 19.8."
+    },
+    {
+     "id": "t8-z-symmetry",
+     "q": "For Z ~ N(0, 1), how do we find F(-z) from Table I and z_{0.05} from Table II?",
+     "options": [
+      "F(-z) = -F(z), and z_{0.05} = 1 / z_{0.95}",
+      "F(-z) = F(z), and z_{0.05} = z_{0.95}",
+      "F(-z) = 1 - F(z), and z_{0.05} = -z_{0.95} = -1.645",
+      "F(-z) = 1 + F(z), and z_{0.05} = 1 - z_{0.95}"
+     ],
+     "right": 2,
+     "why": "Symmetry around 0 gives F(-z) = 1 - F(z) and z_{1-P} = -z_P, so z_{0.05} = -z_{0.95} = -1.645."
+    },
+    {
+     "id": "t8-z-interval",
+     "q": "For Z ~ N(0, 1), given F(1) = 0.84134, what is P(-1 < Z < 1)?",
+     "options": [
+      "0.84134 (84.1%)",
+      "1 - 0.84134 ≈ 0.159 (15.9%)",
+      "0.97725 (97.7%)",
+      "2·0.84134 - 1 ≈ 0.683 (68.3%)"
+     ],
+     "right": 3,
+     "why": "P(-1 < Z < 1) = F(1) - F(-1) = F(1) - (1 - F(1)) = 2·F(1) - 1 = 2(0.84134) - 1 ≈ 0.683."
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "test": "test2",
+   "title": "Point and interval estimates",
+   "sheet": 7,
+   "ideas": [
+    {
+     "text": "**Descriptive** statistics summarises the data you have. **Inferential** statistics draws conclusions about a population from a **random sample**.",
+     "src": "t9:six[0]"
+    },
+    {
+     "text": "An **estimator** is a random variable (X̄, S²). A **point estimate** is one number from one sample (x̄, s²).",
+     "src": "t9:six[3]"
+    },
+    {
+     "text": "**Confidence interval**: point estimate ± Δ. Δ is the maximum acceptable sampling error.",
+     "src": "t9:steps"
+    },
+    {
+     "text": "**Confidence level 1 − α**: approximate share of such intervals that cover the true parameter.",
+     "src": "t9:six[4]"
+    },
+    {
+     "text": "Higher confidence → **wider**. Bigger sample → **narrower**.",
+     "src": "t9:six[5]"
+    },
+    {
+     "text": "A research hypothesis is supported if the interval covers it.",
+     "src": "t9:steps"
+    }
+   ],
+   "when": [
+    [
+     "μ, normal population, σ² unknown",
+     "x̄ ± t_{1−α/2}(n − 1) · s/√n"
+    ],
+    [
+     "E(X), large random sample (n > 30)",
+     "x̄ ± z_{1−α/2} · s/√n"
+    ],
+    [
+     "Proportion, large random sample",
+     "p ± z_{1−α/2} · √(p(1 − p)/n)"
+    ],
+    [
+     "Count N·π, N known",
+     "N · [interval for the proportion]"
+    ]
+   ],
+   "formulas": [
+    "e-ci-t",
+    "e-ci-z",
+    "e-ci-p",
+    "e-ci-N"
+   ],
+   "traps": [
+    {
+     "text": "Inference needs a **random sample** from a clearly defined population. An internet poll typically fails this.",
+     "src": "t9:steps:trap"
+    },
+    {
+     "text": "Formulate the research hypothesis **before** any calculation, before drawing the sample.",
+     "src": "t9:steps:trap"
+    },
+    {
+     "text": "Your one calculated interval either covers the parameter or it does not.",
+     "src": "t9:steps"
+    }
+   ],
+   "teach": [
+    {
+     "text": "List the theoretical assumptions (such as normal population or large random sample) and discuss how well they are met.",
+     "src": "t9:steps:teach"
+    }
+   ],
+   "analogy": [],
+   "quiz": [
+    {
+     "id": "t9-estimator-vs-estimate",
+     "q": "What is the difference between an estimator and a point estimate?",
+     "options": [
+      "An estimator is a single number; a point estimate is an interval",
+      "An estimator (e.g., X̄) is a random variable; a point estimate (e.g., x̄) is the specific number calculated from a sample",
+      "An estimator is used only for proportions; an estimate is used only for means",
+      "There is no difference; both terms mean the population parameter"
+     ],
+     "right": 1,
+     "why": "An estimator (such as X̄, S², P) is a random variable before/across sampling, while a point estimate (x̄, s², p) is the single numerical value computed from an observed sample."
+    },
+    {
+     "id": "t9-ci-t-vs-z",
+     "q": "In 4ST601, when do we use Student's t-quantile t_{1-α/2}(n-1) instead of z_{1-α/2} in a two-sided confidence interval for the mean?",
+     "options": [
+      "Always use t_{1-α/2} for proportions p and counts Np",
+      "Use t_{1-α/2} only when n > 30 and σ² is known",
+      "When the population is normally distributed and population variance σ² is unknown (for μ); z_{1-α/2} is used for E(X) when n is large enough (n > 30)",
+      "Use z_{1-α/2} when n = 5 and the population is normal"
+     ],
+     "right": 2,
+     "why": "For μ under a normal population with unknown σ², the CI uses t_{1-α/2}(n - 1). For E(X) with a large random sample (classical textbooks: n > 30), it uses z_{1-α/2}."
+    },
+    {
+     "id": "t9-conf-level-meaning",
+     "q": "In the 4ST601 seminar example (N = 87 female students, true E(X) = 54.828 kg), 100 random samples of size 5 produced 100 95% CIs and 94 covered 54.828 kg. What does this illustrate?",
+     "options": [
+      "Confidence level 1 - α is the approximate proportion of constructed empirical confidence intervals that cover the unknown population parameter",
+      "A single empirical CI has a 95% chance of changing its endpoints",
+      "95% of the students in the population weigh between 43.759 and 54.641 kg",
+      "If 94 out of 100 covered the mean, the formula must be wrong"
+     ],
+     "right": 0,
+     "why": "The confidence level 1 - α (e.g., 0.95) is the approximate proportion of constructed empirical CIs that cover the true parameter. In practice we have only one CI, so it either covers it or does not."
+    },
+    {
+     "id": "t9-ci-width-conf",
+     "q": "Assuming nothing else changes, what happens to a confidence interval when the confidence level (1 - α) increases?",
+     "options": [
+      "The interval becomes narrower and accuracy increases",
+      "The interval width stays the same",
+      "The sample size n automatically increases",
+      "The interval becomes wider and accuracy decreases"
+     ],
+     "right": 3,
+     "why": "When 1 - α rises, α falls and z_{1-α/2} rises, so the interval widens and accuracy decreases."
+    },
+    {
+     "id": "t9-ci-width-n",
+     "q": "Assuming nothing else changes, what happens to a confidence interval when the random sample size n increases?",
+     "options": [
+      "The interval becomes wider and accuracy decreases",
+      "The interval becomes narrower and accuracy increases",
+      "The confidence level 1 - α decreases",
+      "The point estimate becomes biased"
+     ],
+     "right": 1,
+     "why": "Because √n is in the denominator of the margin of error, increasing n shrinks the interval width and increases accuracy."
+    },
+    {
+     "id": "t9-internet-poll",
+     "q": "Why is an internet questionnaire typically NOT justified for statistical inference?",
+     "options": [
+      "Internet questionnaires always have sample size n < 30",
+      "Justified statistical inference requires a random sample from a clearly defined population, which an internet questionnaire typically fails to provide",
+      "Internet questionnaires are a form of census",
+      "Statistical inference only works with postal questionnaires"
+     ],
+     "right": 1,
+     "why": "Justified inference requires a random sample from a clearly defined population (in 4ST601, via simple random sampling), which self-selected internet questionnaires typically lack."
+    },
+    {
+     "id": "t9-delivery-ex",
+     "q": "In Example 1 (n = 400 items, x̄ = 116 mm, s = 4.081 mm), what is the 92% confidence interval for E(X) using z_{0.96} = 1.751?",
+     "options": [
+      "(114.25, 117.75) mm",
+      "(115.96, 116.04) mm",
+      "(111.92, 120.08) mm",
+      "(115.64, 116.36) mm"
+     ],
+     "right": 3,
+     "why": "With √400 = 20, the margin is 1.751 · (4.081 / 20) ≈ 0.36 mm, giving 116 ± 0.36 = (115.64, 116.36) mm."
+    },
+    {
+     "id": "t9-cans-ex",
+     "q": "In Example 2 (320 cans, 59 expired → p = 0.184), what is the 99.8% CI for the proportion of expired cans (z_{0.999} = 3.090)?",
+     "options": [
+      "(0.117, 0.251), i.e., 11.7% to 25.1%",
+      "(0.150, 0.218), i.e., 15.0% to 21.8%",
+      "(0.050, 0.318), i.e., 5.0% to 31.8%",
+      "(0.174, 0.194), i.e., 17.4% to 19.4%"
+     ],
+     "right": 0,
+     "why": "Using 0.184 ± 3.090·√(0.184·0.816/320) = 0.184 ± 0.067 gives (0.117, 0.251), or 11.7% to 25.1%."
+    },
+    {
+     "id": "t9-research-hyp",
+     "q": "When using a constructed confidence interval to judge a research hypothesis (e.g., p = 15% covered by (0.117, 0.251)), what rule MUST be followed?",
+     "options": [
+      "The research hypothesis should be chosen after seeing the confidence interval endpoints",
+      "The research hypothesis is only valid if the interval excludes the hypothesized value",
+      "The research hypothesis must be formulated BEFORE any calculations are carried out (before drawing the random sample)",
+      "One interval proves the hypothesis with 100% certainty"
+     ],
+     "right": 2,
+     "why": "A research hypothesis must be formulated before drawing the sample and doing calculations. If the CI covers the hypothesized value (e.g., 0.15 in (0.117, 0.251)), it supports the hypothesis."
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "test": "test2",
+   "title": "Hypothesis tests: mean, proportion, fit",
+   "sheet": 8,
+   "ideas": [
+    {
+     "text": "**H0**: the parameter equals a value. **H1**: >, < or ≠, what the research expects.",
+     "src": "t10:six[0]"
+    },
+    {
+     "text": "Five steps: H0 and H1 → test statistic → its value → **rejection region W** → conclusion in words.",
+     "src": "t10:six[1]"
+    },
+    {
+     "text": "**H1 decides the tail**: > right, < left, ≠ both tails with α/2.",
+     "src": "t10:six[3]"
+    },
+    {
+     "text": "**Significance level α**: accepted probability of wrongly rejecting a true H0.",
+     "src": "t10:q:t10-alpha"
+    },
+    {
+     "text": "Mean: **t(n − 1)** if the population is normal and σ² unknown; **z** for a large sample. Proportion (large sample): **z**.",
+     "src": "t10:steps"
+    },
+    {
+     "text": "**Goodness of fit**: does the whole distribution match? Expected n' = n · π0, df = k − 1.",
+     "src": "t10:six[5]"
+    }
+   ],
+   "when": [
+    [
+     "Mean, normal population, σ² unknown",
+     "t = (x̄ − μ0)/s · √n, t(n − 1)"
+    ],
+    [
+     "Mean, general population, large sample",
+     "z = (x̄ − μ0)/s · √n, ≈ N(0, 1)"
+    ],
+    [
+     "Proportion, large sample",
+     "z = (p − π0)/√(π0(1 − π0)/n), ≈ N(0, 1)"
+    ],
+    [
+     "Whole distribution (large n and π0)",
+     "g = Σ (n_j − n'_j)²/n'_j, ≈ χ²(k − 1), right tail"
+    ],
+    [
+     "H1: greater than",
+     "z-test: z ≥ z_{1−α}"
+    ],
+    [
+     "H1: less than",
+     "z-test: z ≤ −z_{1−α}"
+    ],
+    [
+     "H1: not equal",
+     "z-test: |z| ≥ z_{1−α/2}"
+    ]
+   ],
+   "formulas": [
+    "h-t",
+    "h-z",
+    "h-p",
+    "h-gof"
+   ],
+   "traps": [
+    {
+     "text": "Never write “H0 is true” or “we accept H0”. Write “**not inconsistent with H0**”.",
+     "src": "t10:steps:trap"
+    },
+    {
+     "text": "“Statistically significant” says nothing about practical importance.",
+     "src": "t10:steps:trap"
+    },
+    {
+     "text": "Test of a proportion: the denominator uses **π0** (from H0). A confidence interval uses the sample p.",
+     "src": "t10:steps:trap"
+    }
+   ],
+   "teach": [
+    {
+     "text": "Always follow the same five steps of the test procedure.",
+     "src": "t10:steps:teach"
+    }
+   ],
+   "analogy": [],
+   "quiz": [
+    {
+     "id": "t10-h0",
+     "q": "What does the null hypothesis H0 state in a test of a population mean?",
+     "options": [
+      "The mean is lower than the claimed value",
+      "The sample mean is wrong",
+      "The mean differs from the claimed value",
+      "The mean equals the claimed value, e.g. E(X) = 3,500 g"
+     ],
+     "right": 3,
+     "why": "H0 always contains the equality; the alternative H1 contains >, < or ≠."
+    },
+    {
+     "id": "t10-tail-decline",
+     "q": "A company worries the mean number of passengers has dropped below 36. Which H1?",
+     "options": [
+      "E(X) > 36",
+      "E(X) < 36",
+      "E(X) ≠ 36",
+      "E(X) = 36"
+     ],
+     "right": 1,
+     "why": "A worry about a decline means a left-tailed alternative."
+    },
+    {
+     "id": "t10-two-tail",
+     "q": "H1: E(X) ≠ 28,306 at α = 0.06. Which quantile is the critical value?",
+     "options": [
+      "z0.94",
+      "z0.06",
+      "z0.97",
+      "z0.03"
+     ],
+     "right": 2,
+     "why": "Two-tailed: 1 − α/2 = 1 − 0.03 = 0.97."
+    },
+    {
+     "id": "t10-which-t",
+     "q": "Normal population, σ² unknown, n = 15. Which distribution does the test statistic have if H0 is true?",
+     "options": [
+      "t-distribution with 14 degrees of freedom",
+      "Standard normal N(0, 1)",
+      "Chi-square with 14 degrees of freedom",
+      "t-distribution with 15 degrees of freedom"
+     ],
+     "right": 0,
+     "why": "Normal population and unknown variance → T ~ t(n − 1) = t(14)."
+    },
+    {
+     "id": "t10-prop-denominator",
+     "q": "In the z-test of a proportion, what goes under the square root?",
+     "options": [
+      "p(1 − p)/n, using the sample proportion",
+      "s²/n",
+      "n/π0",
+      "π0(1 − π0)/n, using the value from H0"
+     ],
+     "right": 3,
+     "why": "In the test we assume H0 is true, so π0 is used."
+    },
+    {
+     "id": "t10-wording",
+     "q": "The value of the test statistic is not in the rejection region. How does the seminar file word the conclusion?",
+     "options": [
+      "H0 has been proven true",
+      "The value of the test statistic is not inconsistent with H0",
+      "We accept H1",
+      "The value of the test statistic is inconsistent with H0"
+     ],
+     "right": 1,
+     "why": "The file never says H0 is true; it says the result is not inconsistent with H0."
+    },
+    {
+     "id": "t10-reject-left",
+     "q": "Left-tailed z-test, α = 0.01, z = −2.687. What is the conclusion?",
+     "options": [
+      "Not inconsistent with H0",
+      "Inconsistent with H0 in favour of H1 (z ≤ −2.326)",
+      "H0 is proven",
+      "The test cannot be done"
+     ],
+     "right": 1,
+     "why": "W = {z ≤ −z0.99} = {z ≤ −2.326}; −2.687 lies in W."
+    },
+    {
+     "id": "t10-gof-df",
+     "q": "A goodness-of-fit test has 6 categories. How many degrees of freedom does the chi-square distribution have?",
+     "options": [
+      "6",
+      "7",
+      "1",
+      "5"
+     ],
+     "right": 3,
+     "why": "df = k − 1 = 6 − 1 = 5."
+    },
+    {
+     "id": "t10-gof-tail",
+     "q": "Where is the rejection region of the chi-square goodness-of-fit test?",
+     "options": [
+      "Always in the right tail: g ≥ χ²(1−α)",
+      "Always in the left tail",
+      "In both tails",
+      "It depends on H1"
+     ],
+     "right": 0,
+     "why": "Large g means a big difference between observed and expected, so only the right tail."
+    },
+    {
+     "id": "t10-significant",
+     "q": "What does “statistically significant” tell us?",
+     "options": [
+      "That the difference is large and important",
+      "That H0 is true",
+      "Only that H0 was rejected; nothing about practical importance",
+      "That the sample is not random"
+     ],
+     "right": 2,
+     "why": "The seminar file stresses it is just a label, not practical significance."
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "test": "test3",
+   "title": "Tests of dependence",
+   "sheet": 9,
+   "ideas": [
+    {
+     "text": "**Two categorical variables**: chi-square independence test. Expected n' = row total × column total / n.",
+     "src": "t11:steps"
+    },
+    {
+     "text": "**k group means**: one-way ANOVA. H0: all means equal. f = MS between / MS within.",
+     "src": "t11:steps"
+    },
+    {
+     "text": "**Two numeric variables**: correlation test. H0: ρ = 0. Always two-tailed.",
+     "src": "t11:steps"
+    },
+    {
+     "text": "**Slope test**: t = b1 / s(b1). H0: β1 = 0 means no linear relationship.",
+     "src": "t11:steps"
+    },
+    {
+     "text": "**Linear trend test**: the slope test with time as x. H0: constant trend.",
+     "src": "t11:steps"
+    },
+    {
+     "text": "**r²**: share of the variability of y explained by the line.",
+     "src": "t11:steps"
+    }
+   ],
+   "when": [
+    [
+     "Two categorical variables related?",
+     "g ≈ χ²((r − 1)(c − 1)), right tail"
+    ],
+    [
+     "Do k group means differ?",
+     "f ≈ F(k − 1, n − k), right tail"
+    ],
+    [
+     "Two numeric variables correlated?",
+     "t = r√(n − 2)/√(1 − r²), t(n − 2), two-tailed"
+    ],
+    [
+     "Does y depend linearly on x?",
+     "t = b1/s(b1), t(n − 2), two-tailed"
+    ],
+    [
+     "Linear trend in a time series?",
+     "Same slope test with x = t"
+    ]
+   ],
+   "formulas": [
+    "i-ctt",
+    "i-anova",
+    "i-corr",
+    "i-slope"
+   ],
+   "traps": [
+    {
+     "text": "The independence test needs **all expected frequencies large enough**. If not, combine categories.",
+     "src": "t11:steps:trap"
+    },
+    {
+     "text": "s(b1) comes only from Excel output.",
+     "src": "t11:steps"
+    }
+   ],
+   "teach": [
+    {
+     "text": "Inferential slope interpretation is causal: if x increases by 1 unit, y increases by b1 units on average.",
+     "src": "t11:steps:teach"
+    }
+   ],
+   "analogy": [],
+   "quiz": [
+    {
+     "id": "t11-which-test",
+     "q": "Is the choice of magazine related to education (counts in a table)? Which test?",
+     "options": [
+      "One-way ANOVA",
+      "Correlation test",
+      "t-test of the slope",
+      "Chi-square independence test"
+     ],
+     "right": 3,
+     "why": "Two categorical variables in a contingency table → chi-square independence test."
+    },
+    {
+     "id": "t11-which-test2",
+     "q": "Do mean expenditures differ between three types of household? Which test?",
+     "options": [
+      "Chi-square independence test",
+      "One-way ANOVA",
+      "Correlation test",
+      "Goodness-of-fit test"
+     ],
+     "right": 1,
+     "why": "Comparing means of several groups → ANOVA."
+    },
+    {
+     "id": "t11-ctt-df",
+     "q": "A contingency table has 5 rows and 4 columns. Degrees of freedom of the test?",
+     "options": [
+      "20",
+      "9",
+      "12",
+      "8"
+     ],
+     "right": 2,
+     "why": "(r − 1)(c − 1) = 4 · 3 = 12."
+    },
+    {
+     "id": "t11-ctt-expected",
+     "q": "Row total 200, column total 150, n = 400. Expected frequency of that cell?",
+     "options": [
+      "75",
+      "50",
+      "350",
+      "0.75"
+     ],
+     "right": 0,
+     "why": "n′ = 200 · 150 / 400 = 75."
+    },
+    {
+     "id": "t11-ctt-small",
+     "q": "Some expected frequencies are very small. What does the seminar file recommend?",
+     "options": [
+      "Ignore it, the test still works",
+      "Use the ANOVA instead",
+      "Double the sample in the table",
+      "The test is not justified; combine categories"
+     ],
+     "right": 3,
+     "why": "Low expected frequencies break the assumption; combining categories helps (ctt5, ctt6)."
+    },
+    {
+     "id": "t11-anova-df",
+     "q": "ANOVA with k = 4 groups and n = 16 observations. Which F distribution?",
+     "options": [
+      "F(4, 16)",
+      "F(3, 12)",
+      "F(12, 3)",
+      "F(3, 15)"
+     ],
+     "right": 1,
+     "why": "F(k − 1, n − k) = F(3, 12)."
+    },
+    {
+     "id": "t11-anova-f",
+     "q": "Excel ANOVA: MS between = 57.87, MS within = 7.77. Value of the test statistic?",
+     "options": [
+      "f = 0.13",
+      "f = 7.45",
+      "f = 65.6",
+      "f = 50.1"
+     ],
+     "right": 1,
+     "why": "f = MS between / MS within = 57.87 / 7.77 ≈ 7.45."
+    },
+    {
+     "id": "t11-corr-df",
+     "q": "Correlation test with n = 8 pairs. Which distribution does T have if H0 is true?",
+     "options": [
+      "t(8)",
+      "t(7)",
+      "N(0, 1)",
+      "t(6)"
+     ],
+     "right": 3,
+     "why": "T ~ t(n − 2) = t(6)."
+    },
+    {
+     "id": "t11-slope-t",
+     "q": "b1 = 13.802 and s(b1) = 4.354. Value of the test statistic?",
+     "options": [
+      "t = 3.170",
+      "t = 60.09",
+      "t = 0.315",
+      "t = 9.448"
+     ],
+     "right": 0,
+     "why": "t = b1 / s(b1) = 13.802 / 4.354 = 3.170."
+    },
+    {
+     "id": "t11-causal",
+     "q": "b1 = 0.526 for weight (kg) on height (cm). Inferential interpretation?",
+     "options": [
+      "52.6 % of weight is explained by height",
+      "The correlation is 0.526",
+      "If height increases by 1 cm, weight increases by 0.526 kg on average",
+      "Every student weighs 0.526 kg per cm"
+     ],
+     "right": 2,
+     "why": "The slope is the average change in y for a 1-unit increase in x (causal interpretation)."
+    }
+   ]
+  }
+ ],
+ "chooser": {
+  "q": "What are you asked to do?",
+  "options": [
+   {
+    "label": "Test a claim (hypothesis)",
+    "node": {
+     "q": "About what?",
+     "options": [
+      {
+       "label": "One mean",
+       "node": {
+        "q": "What do you know?",
+        "options": [
+         {
+          "label": "Normal population, σ² unknown",
+          "result": {
+           "answer": "t-test of the mean",
+           "detail": "t = (x̄ − μ0)/s · √n, t(n − 1). H1 decides the tail.",
+           "lecture": "t10"
+          }
+         },
+         {
+          "label": "Large random sample",
+          "result": {
+           "answer": "z-test of the mean",
+           "detail": "z = (x̄ − μ0)/s · √n, ≈ N(0, 1). H1 decides the tail.",
+           "lecture": "t10"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "label": "One proportion (large sample)",
+       "result": {
+        "answer": "z-test of a proportion",
+        "detail": "z = (p − π0)/√(π0(1 − π0)/n). Use π0 under the root.",
+        "lecture": "t10"
+       }
+      },
+      {
+       "label": "A whole distribution of categories",
+       "result": {
+        "answer": "Chi-square goodness-of-fit test",
+        "detail": "n' = n · π0, df = k − 1, right tail.",
+        "lecture": "t10"
+       }
+      },
+      {
+       "label": "Two categorical variables related?",
+       "result": {
+        "answer": "Chi-square independence test",
+        "detail": "df = (r − 1)(c − 1), right tail.",
+        "lecture": "t11"
+       }
+      },
+      {
+       "label": "Means of several groups differ?",
+       "result": {
+        "answer": "One-way ANOVA",
+        "detail": "F(k − 1, n − k), right tail.",
+        "lecture": "t11"
+       }
+      },
+      {
+       "label": "Two numeric variables correlated?",
+       "result": {
+        "answer": "Correlation test",
+        "detail": "t(n − 2), two-tailed.",
+        "lecture": "t11"
+       }
+      },
+      {
+       "label": "y depends linearly on x, or a linear trend?",
+       "result": {
+        "answer": "t-test of the slope",
+        "detail": "t = b1/s(b1), t(n − 2). For a trend, x = t.",
+        "lecture": "t11"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "label": "Estimate with a confidence interval",
+    "node": {
+     "q": "Estimate what?",
+     "options": [
+      {
+       "label": "Mean: normal population, σ² unknown",
+       "result": {
+        "answer": "t interval",
+        "detail": "x̄ ± t_{1−α/2}(n − 1) · s/√n",
+        "lecture": "t9"
+       }
+      },
+      {
+       "label": "Mean: large random sample",
+       "result": {
+        "answer": "z interval",
+        "detail": "x̄ ± z_{1−α/2} · s/√n",
+        "lecture": "t9"
+       }
+      },
+      {
+       "label": "Proportion: large random sample",
+       "result": {
+        "answer": "Proportion interval",
+        "detail": "p ± z_{1−α/2} · √(p(1 − p)/n)",
+        "lecture": "t9"
+       }
+      },
+      {
+       "label": "Count in the population, N known",
+       "result": {
+        "answer": "Count interval",
+        "detail": "N times the proportion interval (large random sample).",
+        "lecture": "t9"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "label": "Find a probability for a variable",
+    "node": {
+     "q": "What is the variable?",
+     "options": [
+      {
+       "label": "Successes in n independent trials",
+       "result": {
+        "answer": "Binomial Bi(n, π)",
+        "detail": "If π ≤ 0.1 and n > 30: Po(nπ) can be used.",
+        "lecture": "t8"
+       }
+      },
+      {
+       "label": "Successes, drawing without replacement",
+       "result": {
+        "answer": "Hypergeometric Hy(N, M, n)",
+        "detail": "If n < 0.05·N: Bi(n, M/N) can be used.",
+        "lecture": "t8"
+       }
+      },
+      {
+       "label": "Occurrences in an interval",
+       "result": {
+        "answer": "Poisson Po(λ)",
+        "detail": "Scale λ to the interval in the question.",
+        "lecture": "t8"
+       }
+      },
+      {
+       "label": "Normally distributed value",
+       "result": {
+        "answer": "Normal: standardise",
+        "detail": "Z = (X − μ)/σ, then the tables.",
+        "lecture": "t8"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "label": "Smooth a series or measure seasons",
+    "node": {
+     "q": "What do you need?",
+     "options": [
+      {
+       "label": "The trend",
+       "result": {
+        "answer": "Moving average",
+        "detail": "m = length of seasonality; even m means centred.",
+        "lecture": "t6"
+       }
+      },
+      {
+       "label": "Seasons, swings stable",
+       "result": {
+        "answer": "Seasonal differences (additive)",
+        "detail": "They add up to 0.",
+        "lecture": "t6"
+       }
+      },
+      {
+       "label": "Seasons, swings not stable",
+       "result": {
+        "answer": "Seasonal indices (multiplicative)",
+        "detail": "They add up to s.",
+        "lecture": "t6"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
