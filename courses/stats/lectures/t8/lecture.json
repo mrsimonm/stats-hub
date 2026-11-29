@@ -223,5 +223,37 @@
         ["Po(λ)", "e^(-λ) · λ^x / x!", "E = λ, Var = λ", "Approximates Bi(n, π) when π ≤ 0.1, n > 30"]
       ]
     ]
-  ]
+  ],
+  "explain": {
+    "with replacement": "A drawn element goes back, so it can be picked again.",
+    "without replacement": "A drawn element stays out, so it can be picked only once.",
+    "Binomial": "Counts successes in a fixed number of independent trials with the same success chance.",
+    "Hypergeometric": "Counts successes when drawing without putting items back from a finite population.",
+    "n < 0.05N": "With so small a sample, you may use the simpler Binomial instead of Hypergeometric.",
+    "Poisson": "Models how many random, independent events occur in an interval of time or space.",
+    "π ≤ 0.1 and n > 30": "Rare successes and many trials: the conditions for using Poisson instead of Binomial.",
+    "Normal": "The bell-shaped continuous distribution with mean μ and variance σ².",
+    "Z = (X - μ)/σ ~ N(0, 1)": "Subtract the mean and divide by the standard deviation to get the standard Normal.",
+    "Student's t(df)": "A distribution symmetric around zero that is close to Normal when df is large.",
+    "F(df₁, df₂)": "A distribution with two degrees-of-freedom values; swap them when taking the reciprocal quantile.",
+    "independent trials": "Each draw has the same probabilities, whatever happened before.",
+    "dependent trials": "Each draw changes the probabilities for the next one.",
+    "strata": "Groups of similar elements; you sample from every one of them.",
+    "clusters": "Groups from which you pick a few and then survey everyone inside.",
+    "representative": "The sample reflects all the important features of the population.",
+    "independent": "One trial's result does not affect any other trial.",
+    "Bernoulli": "A single trial with two outcomes: success or failure.",
+    "n < 0.05·N": "The sample is under 5% of the population, so Binomial can replace Hypergeometric.",
+    "λ > 0": "The Poisson parameter, an average count, must be positive.",
+    "E(X) = λ": "The average number of occurrences equals λ.",
+    "Var(X) = λ": "The variance also equals λ, the same as the mean.",
+    "Po(λ = n·π)": "Use a Poisson with the same average as the Binomial, n times π.",
+    "Table I": "The table giving the probability that Z is at most z.",
+    "Table II": "The table giving the z value for a chosen probability.",
+    "P(X ≤ x)": "The probability of being at most x: standardize, then look up F.",
+    "P(X > x)": "The probability of exceeding x: one minus the table value.",
+    "P(x₁ < X ≤ x₂)": "The probability of falling in a range: subtract the two table values.",
+    "Quantile x_P": "The value with probability P below it: mean plus z times standard deviation.",
+    "σ²": "The variance; take its square root before standardizing."
+  }
 }

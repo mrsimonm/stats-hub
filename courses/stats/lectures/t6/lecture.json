@@ -455,5 +455,30 @@
         ]
       ]
     ]
-  ]
+  ],
+  "explain": {
+    "m = length of seasonality": "Make the averaging window as long as one full seasonal cycle.",
+    "Additive": "The model that adds trend, season and error; used when seasonal swings stay stable.",
+    "Multiplicative": "The model that multiplies trend, season and error; used when seasonal swings are not stable.",
+    "seasonal indices": "Unitless numbers showing how many times higher or lower a season is than trend.",
+    "no": "The first and last p time points lack enough neighbours for a moving average.",
+    "equal to the length of seasonality": "The window should cover exactly one seasonal cycle, such as 4 quarters.",
+    "Quarterly": "Data recorded each quarter has a season of 4, so m = 4.",
+    "Daily with a weekly pattern": "Daily data repeating every week has a season of 7, so m = 7.",
+    "Monthly": "Data recorded each month has a season of 12, so m = 12.",
+    "even": "With an even window, you must average two neighbouring windows to centre the result.",
+    "cannot be used to predict": "Moving averages smooth the past only; they do not forecast.",
+    "Model": "Additive adds trend, season and error; multiplicative multiplies them.",
+    "When": "Use additive for stable seasonal swings, multiplicative for swings that are not stable.",
+    "Measure": "Additive measures season as differences; multiplicative measures it as indices.",
+    "Units": "Differences use the series' units; indices are relative numbers without units.",
+    "They add up to": "Seasonal differences must total 0; seasonal indices must total the season length.",
+    "in separate steps": "The simple approach finds the trend first, then the seasonal component.",
+    "m = s": "Use a moving-average window equal to the season length.",
+    "mean seasonal difference": "The average gap between value and trend for one season, in the additive model.",
+    "mean seasonal index": "The average ratio of value to trend for one season, in the multiplicative model.",
+    "seasonally adjusted": "The series with the seasonal effect taken out.",
+    "at the same time": "Regression estimates trend and seasonal effects together in one model.",
+    "not": "b0* must first be corrected by adding ā to get the trend's intercept."
+  }
 }

@@ -208,5 +208,31 @@
         ["N·p", "Large random sample, N known", "N · [ p ± z_{1-α/2} · √(p(1-p) / n) ]"]
       ]
     ]
-  ]
+  ],
+  "explain": {
+    "census": "A survey that measures every element in the population, giving exact parameters.",
+    "100(1-α)% confidence interval": "An interval around the estimate; about 100(1−α)% of such intervals cover the true value.",
+    "sample size (n)": "The number of elements measured; more of them makes the interval narrower.",
+    "no generalization": "Descriptive statistics only describes the data at hand, claiming nothing beyond it.",
+    "random sample": "A sample chosen by chance, needed to justify conclusions about the population.",
+    "constant": "A fixed number, though usually unknown.",
+    "X̄ is a random variable": "The sample mean changes from sample to sample, so it behaves randomly.",
+    "Expected value E(X)": "The true mean of X, estimated by the sample mean.",
+    "Normal mean μ": "The mean of a Normal population, estimated by the sample mean.",
+    "Normal variance σ²": "The spread of a Normal population, estimated by the sample variance s².",
+    "Population proportion p": "The share of the population with a property, estimated by the sample share.",
+    "Count in population N·p": "How many in the population have the property: size N times the proportion.",
+    "100(1 - α)% two-sided confidence interval": "An interval around the estimate with limits on both sides, at confidence 1 − α.",
+    "confidence level 1 - α": "The chosen reliability of the method, commonly 0.90, 0.95 or 0.99.",
+    "E(X)": "The true average, estimated here from a large random sample using z.",
+    "N·p": "The population count with a property: scale the proportion's interval by N.",
+    "94 (94%)": "In the illustration, 94 of 100 intervals contained the true mean, close to 95%.",
+    "Rising confidence level (1 - α ↑)": "Asking to be more confident that you cover the true value.",
+    "wider interval, lower accuracy": "A less precise answer: the range of plausible values gets bigger.",
+    "Rising sample size (n ↑)": "Collecting more observations, everything else unchanged.",
+    "narrower interval, higher accuracy": "A tighter, more precise range of plausible values.",
+    "116 mm": "The point estimate of the mean size: simply the sample mean.",
+    "covers 0.15": "The hypothesised 15% lies inside the interval, so the data are compatible with it.",
+    "must be formulated BEFORE": "State the claim before sampling, so the data cannot shape it."
+  }
 }

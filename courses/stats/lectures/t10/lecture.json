@@ -436,5 +436,37 @@
         ]
       ]
     ]
-  ]
+  ],
+  "explain": {
+    "H0": "The null hypothesis: the parameter equals the claimed value.",
+    "H1": "The alternative hypothesis: what the research expects instead.",
+    "conclusion": "The last step: say in words what the test result means.",
+    "inconsistent with H0 in favour of H1": "Wording when the test value falls in the rejection region: evidence for H1.",
+    "not inconsistent with H0": "Wording when it falls outside: no evidence against H0, which is not proof.",
+    "H1 decides the tail": "The direction in H1 tells you where the rejection region goes.",
+    "t(n − 1)": "Student's t with n − 1 degrees of freedom, used when σ² is unknown.",
+    "Goodness of fit": "A test of whether observed category counts match an assumed distribution.",
+    "variable": "The characteristic you measure on each member of the population.",
+    "parameter": "The population number the claim is about, such as a mean or proportion.",
+    "equals": "H0 always claims the parameter is exactly the stated value.",
+    "same five steps": "State hypotheses, pick statistic, calculate it, form rejection region, then conclude.",
+    "H0 and H1": "Step one: write the claim of no change and the research alternative.",
+    "inside W<sub>α</sub>": "The test value falls in the rejection region.",
+    "outside W<sub>α</sub>": "The test value does not fall in the rejection region.",
+    "parameter >": "H1 says bigger, so only large positive z rejects H0.",
+    "parameter <": "H1 says smaller, so only large negative z rejects H0.",
+    "parameter ≠": "H1 says different, so extreme z on either side rejects H0.",
+    "decline": "A worry about a fall means H1 uses \"less than\".",
+    "higher": "Not wanting it higher means H1 uses \"greater than\".",
+    "same": "Asking if it is the same means H1 uses \"not equal\".",
+    "difference": "Asking if there is a difference means H1 uses \"not equal\".",
+    "Mean, normal": "Testing a mean when the population is Normal and variance unknown: use t.",
+    "Mean, general population, large sample": "Testing a mean with a big sample from any population: use z.",
+    "N(0, 1)": "The standard Normal distribution: mean 0, variance 1.",
+    "Proportion": "Testing a population share with a large sample, using z.",
+    "π0": "The proportion claimed by H0, used in the standard error.",
+    "whole distribution": "All category shares are tested together, not just one.",
+    "χ²(k − 1)": "Chi-square with degrees of freedom equal to number of categories minus one.",
+    "right tail": "Only large g values reject H0, because they mean poor fit."
+  }
 }

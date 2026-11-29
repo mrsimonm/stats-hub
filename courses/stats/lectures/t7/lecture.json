@@ -222,5 +222,36 @@
         ["Dependent events", "P(A ∩ B) = P(A) · P(B|A) = P(B) · P(A|B)", "P(A ∪ B) = P(A) + P(B) - P(A ∩ B)"]
       ]
     ]
-  ]
+  ],
+  "explain": {
+    "random event": "An event that may or may not happen, with probability between 0 and 1.",
+    "independent": "Knowing one event happened does not change the probability of the other.",
+    "disjoint": "Events that cannot happen together: they share no outcomes.",
+    "discrete": "A variable with a finite or countable list of possible values.",
+    "continuous": "A variable that can take any value within one or more intervals.",
+    "cumulative distribution function": "F(x) gives the probability that X is x or less.",
+    "Expected value": "The probability-weighted average of all values: the centre of the distribution.",
+    "variance": "The average squared distance of X from its expected value.",
+    "standard deviation": "The square root of the variance: spread in the same units as X.",
+    "P(A)": "The number, from 0 to 1, saying how likely event A is.",
+    "Intersection": "The part where both A and B happen.",
+    "Union": "At least one of A or B happens.",
+    "Classical definition": "Count favourable outcomes and divide by all outcomes, assuming each is equally likely.",
+    "equally likely": "Every outcome has the same chance, decided before running the experiment.",
+    "Statistical (frequentist) definition": "Estimate a probability from how often the event occurred in repeated trials.",
+    "dependent": "One event happening changes the probability of the other.",
+    "F(x)": "The running total of probability up to and including x.",
+    "Local function": "The function describing probability at a single point: P(x) or f(x).",
+    "Probability function": "Gives the probability of each exact value; all of them add up to 1.",
+    "Probability density function": "A curve whose area gives probability; the total area is 1.",
+    "Cumulative F(x)": "Discrete F(x) sums probabilities up to x; continuous F(x) integrates the density.",
+    "Point probability": "The chance of exactly one value; for continuous variables it is always zero.",
+    "100·P% quantile": "The value below which 100·P% of the distribution lies.",
+    "P(x)": "The probability of each number of siblings.",
+    "Level / centre": "The centre: arithmetic mean for data, expected value E(X) for random variables.",
+    "Variation": "How much values vary, measured by the variance.",
+    "Spread (same units)": "Spread expressed in the original units, unlike the variance.",
+    "Siblings (Example 1b)": "The expected value, variance and quantiles worked out for the siblings table.",
+    "Continuous f(x) = 2x on (0, 1) (Example 2b)": "The same measures worked out for a density using integrals."
+  }
 }

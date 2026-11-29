@@ -426,5 +426,24 @@
         ]
       ]
     ]
-  ]
+  ],
+  "explain": {
+    "all expected frequencies large enough": "Each expected cell count must be big enough, or the test is not justified.",
+    "F(k − 1, n − k)": "The F distribution used for ANOVA: k groups and n observations in total.",
+    "t(n − 2)": "Student's t with n − 2 degrees of freedom, for testing a correlation.",
+    "causal": "The lecture reads the slope as cause: changing x changes y.",
+    "on average": "The effect is an average, not guaranteed for every single case.",
+    "categorical": "Variables whose values are categories, such as magazine or education.",
+    "independent": "Knowing one variable's category tells you nothing about the other's.",
+    "χ²((r − 1)(c − 1))": "Chi-square with (rows − 1) times (columns − 1) degrees of freedom.",
+    "means": "The average values in the groups, which ANOVA compares.",
+    "Between Groups SS": "Variation between the group averages, with k − 1 degrees of freedom.",
+    "Within Groups SS": "Variation inside each group, with n − k degrees of freedom.",
+    "MS = SS / df": "Mean square: the sum of squares divided by its degrees of freedom.",
+    "linearly": "Correlation measures only straight-line relationships between two numeric variables.",
+    "T ~ t(n − 2)": "The test statistic follows Student's t with n − 2 degrees of freedom.",
+    "Test of the slope": "Checks whether x really has a linear effect, meaning slope not zero.",
+    "T ~ t(n − p)": "Student's t with n minus 2 degrees of freedom, since p = 2.",
+    "constant trend": "H0: the series does not rise or fall over time."
+  }
 }
